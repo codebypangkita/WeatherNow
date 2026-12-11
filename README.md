@@ -4,7 +4,8 @@ WeatherNow is a responsive weather dashboard built using HTML, CSS, and JavaScri
 
 ## Features
 
-- Search for cities such as Guwahati, Delhi, and Mumbai.
+- Search form that shows the typed city name (live data comes later).
+- Switch between Celsius and Fahrenheit.
 - Display current temperature and weather conditions.
 - Show wind speed, humidity, and other weather details.
 - Display a 7-day weather forecast.

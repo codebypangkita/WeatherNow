@@ -1,126 +1,129 @@
-
-// Sample current weather data
-const weatherData = {
-    city: "Guwahati, IN",
-    temperature: 26,
-    condition: "Partly Cloudy",
-    feelsLike: 28,
-    icon: "🌤️",
-    wind: 12,
-    humidity: 68,
-    pressure: 1013,
-    maxTemp: 28,
-    minTemp: 20,
-    sunrise: "6:12 AM",
-    sunset: "5:18 PM"
+// All temperatures are stored in Celsius. Convert only when rendering.
+const sampleWeather = {
+    current: {
+        city: "Guwahati, IN",
+        date: "2026-12-10",
+        temperature: 26,
+        feelsLike: 28,
+        condition: "sunny",
+        wind: 12,
+        humidity: 68,
+        pressure: 1013,
+        maxTemp: 28,
+        minTemp: 20,
+        sunrise: "6:12 AM",
+        sunset: "5:18 PM"
+    },
+    daily: [
+        { date: "2026-12-11", condition: "sunny", high: 28, low: 20 },
+        { date: "2026-12-12", condition: "partly cloudy", high: 27, low: 19 },
+        { date: "2026-12-13", condition: "rain", high: 24, low: 18 },
+        { date: "2026-12-14", condition: "cloudy", high: 26, low: 19 },
+        { date: "2026-12-15", condition: "sunny", high: 29, low: 21 },
+        { date: "2026-12-16", condition: "showers", high: 25, low: 18 },
+        { date: "2026-12-17", condition: "sunny", high: 28, low: 20 }
+    ]
 };
 
+let unit = "C";
 
-// Seven-day forecast data
-const forecastData = [
-    { day: "Saturday", icon: "☀️", high: 28, low: 20 },
-    { day: "Sunday", icon: "⛅", high: 27, low: 19 },
-    { day: "Monday", icon: "🌧️", high: 24, low: 18 },
-    { day: "Tuesday", icon: "☁️", high: 26, low: 19 },
-    { day: "Wednesday", icon: "☀️", high: 29, low: 21 },
-    { day: "Thursday", icon: "🌦️", high: 25, low: 18 },
-    { day: "Friday", icon: "☀️", high: 28, low: 20 }
-];
 
-// Display current weather information
-function displayWeather(data) {
-    document.getElementById("city-name").textContent = data.city;
-    document.getElementById("temperature").textContent = `${data.temperature}°C`;
-    document.getElementById("weather-condition").textContent = data.condition;
-    document.getElementById("feels-like").textContent = `Feels like ${data.feelsLike}°C`;
-    document.getElementById("weather-icon").textContent = data.icon;
+// Helper functions
+function toFahrenheit(c) {
+    return c * 9 / 5 + 32;
+}
 
-    document.getElementById("wind-speed").textContent = `${data.wind} km/h`;
-    document.getElementById("humidity").textContent = `${data.humidity}%`;
-    document.getElementById("pressure").textContent = `${data.pressure} hPa`;
+function formatTemp(c) {
+    const value = unit === "C" ? c : toFahrenheit(c);
+    return `${Math.round(value)}°${unit}`;
+}
 
-    document.getElementById("max-temp").textContent = `${data.maxTemp}°C`;
-    document.getElementById("min-temp").textContent = `${data.minTemp}°C`;
-    document.getElementById("sunrise").textContent = data.sunrise;
-    document.getElementById("sunset").textContent = data.sunset;
+function getWeatherEmoji(condition) {
+    const emojis = {
+        "sunny": "☀️",
+        "partly cloudy": "⛅",
+        "cloudy": "☁️",
+        "rain": "🌧️",
+        "showers": "🌦️"
+    };
+    return emojis[condition] || "🌡️";
+}
+
+function setText(id, text) {
+    document.getElementById(id).textContent = text;
 }
 
 
-// Display seven-day forecast
-function displayForecast(days) {
-    const forecastContainer = document.getElementById("forecast-container");
+// Fill the current weather and highlight cards
+function renderCurrent(data) {
+    setText("city-name", data.city);
+    setText("current-date", new Date(data.date).toLocaleDateString("en-IN", {
+        weekday: "long", month: "long", day: "numeric"
+    }));
+    setText("temperature", formatTemp(data.temperature));
+    setText("weather-condition", data.condition);
+    setText("feels-like", `Feels like ${formatTemp(data.feelsLike)}`);
+    setText("weather-icon", getWeatherEmoji(data.condition));
+    setText("wind-speed", `${data.wind} km/h`);
+    setText("humidity", `${data.humidity}%`);
+    setText("pressure", `${data.pressure} hPa`);
+    setText("max-temp", formatTemp(data.maxTemp));
+    setText("min-temp", formatTemp(data.minTemp));
+    setText("sunrise", data.sunrise);
+    setText("sunset", data.sunset);
 
-    forecastContainer.innerHTML = days.map(day => `
+    // Used by CSS to tint the background
+    document.body.dataset.condition = data.condition;
+}
+
+
+// Create the seven forecast cards
+function renderForecast(days) {
+    document.getElementById("forecast-container").innerHTML = days.map(day => `
         <article class="forecast-card">
-            <h3>${day.day}</h3>
-            <span class="forecast-icon">${day.icon}</span>
-            <p class="forecast-high">${day.high}°</p>
-            <p class="forecast-low">${day.low}°</p>
+            <h3>${new Date(day.date).toLocaleDateString("en-IN", { weekday: "short" })}</h3>
+            <span class="forecast-icon">${getWeatherEmoji(day.condition)}</span>
+            <p class="forecast-high">${formatTemp(day.high)}</p>
+            <p class="forecast-low">${formatTemp(day.low)}</p>
         </article>
     `).join("");
 }
 
-
-// Load sample weather data
-displayWeather(weatherData);
-displayForecast(forecastData);
-
-
-// Sample weather information for different cities
-const cityWeather = {
-    guwahati: weatherData,
-
-    delhi: {
-        city: "Delhi, IN",
-        temperature: 24,
-        condition: "Clear Sky",
-        feelsLike: 25,
-        icon: "☀️",
-        wind: 10,
-        humidity: 45,
-        pressure: 1015,
-        maxTemp: 27,
-        minTemp: 16,
-        sunrise: "6:45 AM",
-        sunset: "5:25 PM"
-    },
-
-    mumbai: {
-        city: "Mumbai, IN",
-        temperature: 30,
-        condition: "Partly Cloudy",
-        feelsLike: 33,
-        icon: "⛅",
-        wind: 15,
-        humidity: 75,
-        pressure: 1012,
-        maxTemp: 32,
-        minTemp: 25,
-        sunrise: "6:55 AM",
-        sunset: "6:05 PM"
-    }
-};
+function render() {
+    renderCurrent(sampleWeather.current);
+    renderForecast(sampleWeather.daily);
+}
 
 
-// Handle city search
+// °C / °F toggle
+const unitToggle = document.getElementById("unit-toggle");
+
+unitToggle.addEventListener("click", () => {
+    unit = unit === "C" ? "F" : "C";
+    unitToggle.textContent = unit === "C" ? "Show °F" : "Show °C";
+    render();
+});
+
+
+// City search
 const searchForm = document.getElementById("search-form");
-
-
 const searchMessage = document.getElementById("search-message");
 
-// Handle city search
-searchForm.addEventListener("submit", function(event) {
+searchForm.addEventListener("submit", event => {
     event.preventDefault();
 
-    const cityInput = document.getElementById("city-input");
-    const city = cityInput.value.trim().toLowerCase();
+    const city = document.getElementById("city-input").value.trim();
 
-    if (cityWeather[city]) {
-        displayWeather(cityWeather[city]);
-        searchMessage.textContent = `Weather updated for ${cityWeather[city].city}`;
-        searchMessage.style.color = "#23865b";
-    } else {
-        searchMessage.textContent = "City not found. Try Guwahati, Delhi or Mumbai.";
+    if (!city) {
+        searchMessage.textContent = "Enter a city name to search.";
         searchMessage.style.color = "#d04444";
+        return;
     }
+
+    sampleWeather.current.city = city;
+    render();
+    searchMessage.textContent = `Showing sample data for ${city}`;
+    searchMessage.style.color = "#23865b";
 });
+
+render();

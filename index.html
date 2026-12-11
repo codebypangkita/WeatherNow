@@ -49,10 +49,11 @@
                         type="text"
                         id="city-input"
                         placeholder="Enter city name..."
-                        required
                     >
                     <button type="submit">Search</button>
-                </form> <p id="search-message" class="search-message" aria-live="polite"></p>
+                </form>
+                <button type="button" id="unit-toggle" class="unit-toggle">Show °F</button>
+                <p id="search-message" class="search-message" aria-live="polite"></p>
             </header>
 
 
@@ -61,36 +62,34 @@
 
                 <article class="current-weather">
                     <div class="location">
-                        <h2 id="city-name">Guwahati, IN</h2>
-                        <p id="current-date">Friday, December 4</p>
+                        <h2 id="city-name"></h2>
+                        <p id="current-date"></p>
                     </div>
 
                     <div class="weather-main">
                         <div class="temperature">
-                            <h1 id="temperature">26°C</h1>
-                            <h3 id="weather-condition">Partly Cloudy</h3>
-                            <p id="feels-like">Feels like 28°C</p>
+                            <h1 id="temperature"></h1>
+                            <h3 id="weather-condition"></h3>
+                            <p id="feels-like"></p>
                         </div>
 
-                        <div class="weather-icon" id="weather-icon">
-                            🌤️
-                        </div>
+                        <div class="weather-icon" id="weather-icon"></div>
                     </div>
 
                     <div class="weather-details">
                         <div class="detail-item">
                             <span>💨 Wind</span>
-                            <p id="wind-speed">12 km/h</p>
+                            <p id="wind-speed"></p>
                         </div>
 
                         <div class="detail-item">
                             <span>💧 Humidity</span>
-                            <p id="humidity">68%</p>
+                            <p id="humidity"></p>
                         </div>
 
                         <div class="detail-item">
                             <span>🌡️ Pressure</span>
-                            <p id="pressure">1013 hPa</p>
+                            <p id="pressure"></p>
                         </div>
                     </div>
                 </article>
@@ -102,22 +101,22 @@
 
                     <div class="highlight-item">
                         <span>Maximum Temperature</span>
-                        <p id="max-temp">28°C</p>
+                        <p id="max-temp"></p>
                     </div>
 
                     <div class="highlight-item">
                         <span>Minimum Temperature</span>
-                        <p id="min-temp">20°C</p>
+                        <p id="min-temp"></p>
                     </div>
 
                     <div class="highlight-item">
                         <span>Sunrise</span>
-                        <p id="sunrise">6:12 AM</p>
+                        <p id="sunrise"></p>
                     </div>
 
                     <div class="highlight-item">
                         <span>Sunset</span>
-                        <p id="sunset">5:18 PM</p>
+                        <p id="sunset"></p>
                     </div>
                 </article>
 
@@ -131,58 +130,7 @@
                     <h2>📅 7-Day Forecast</h2>
                 </div>
 
-                <div class="forecast-container" id="forecast-container">
-
-                    <article class="forecast-card">
-                        <h3>Saturday</h3>
-                        <span class="forecast-icon">☀️</span>
-                        <p class="forecast-high">28°</p>
-                        <p class="forecast-low">20°</p>
-                    </article>
-
-                    <article class="forecast-card">
-                        <h3>Sunday</h3>
-                        <span class="forecast-icon">⛅</span>
-                        <p class="forecast-high">27°</p>
-                        <p class="forecast-low">19°</p>
-                    </article>
-
-                    <article class="forecast-card">
-                        <h3>Monday</h3>
-                        <span class="forecast-icon">🌧️</span>
-                        <p class="forecast-high">24°</p>
-                        <p class="forecast-low">18°</p>
-                    </article>
-
-                    <article class="forecast-card">
-                        <h3>Tuesday</h3>
-                        <span class="forecast-icon">☁️</span>
-                        <p class="forecast-high">26°</p>
-                        <p class="forecast-low">19°</p>
-                    </article>
-
-                    <article class="forecast-card">
-                        <h3>Wednesday</h3>
-                        <span class="forecast-icon">☀️</span>
-                        <p class="forecast-high">29°</p>
-                        <p class="forecast-low">21°</p>
-                    </article>
-
-                    <article class="forecast-card">
-                        <h3>Thursday</h3>
-                        <span class="forecast-icon">🌦️</span>
-                        <p class="forecast-high">25°</p>
-                        <p class="forecast-low">18°</p>
-                    </article>
-
-                    <article class="forecast-card">
-                        <h3>Friday</h3>
-                        <span class="forecast-icon">☀️</span>
-                        <p class="forecast-high">28°</p>
-                        <p class="forecast-low">20°</p>
-                    </article>
-
-                </div>
+                <div class="forecast-container" id="forecast-container"></div>
             </section>
 
 
