@@ -654,3 +654,8 @@ body[data-condition="showers"] { --sky-tint: rgba(20, 50, 100, 0.48); }
     .welcome { margin-right: auto; }
     .search-message { flex-basis: 100%; margin: -12px 0 0; text-align: right; }
 }
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}

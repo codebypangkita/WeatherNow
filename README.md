@@ -1,10 +1,12 @@
 # WeatherNow 🌤️
 
-WeatherNow is a responsive weather dashboard built using HTML, CSS, and JavaScript. It displays current weather information and a 7-day forecast using sample weather data.
+WeatherNow is a responsive weather dashboard built using HTML, CSS, and JavaScript. It displays current weather information and a 7-day forecast using live data from Open-Meteo.
 
 ## Features
 
-- Search form that shows the typed city name (live data comes later).
+- Search any city for live weather from the [Open-Meteo](https://open-meteo.com/) API.
+- Use your current location.
+- Loading, city-not-found and network error messages.
 - Switch between Celsius and Fahrenheit.
 - Display current temperature and weather conditions.
 - Show wind speed, humidity, and other weather details.
@@ -39,7 +41,7 @@ WeatherNow/
 
 ## Note
 
-This project currently uses sample weather data for demonstration purposes. It does not fetch live weather information from an API.
+Live data needs an internet connection. Sample data is shown, and labelled, until live data loads.
 
 ## Developer
 
